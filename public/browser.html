@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="theme-color" content="#000000" />
+	<meta name="description" content="Web site created using create-react-app" />
+	<title>React App</title>
+	<style>
+		#root{
+			border:1px solid green;
+		}
+	</style>
+</head>
+
+<body>
+	<div id="root"></div>
+	<ul>
+		<li><a onclick="goto('/a')">/a</a></li>
+		<li><a onclick="goto('/b')">/b</a></li>
+		<li><a onclick="goto('/c')">/c</a></li>
+		<li><a onclick="forward()">前进</a></li>
+		<li><a onclick="back()">后退</a></li>
+	</ul>
+	<script>
+		let globalHistory = window.history;
+		function render(){
+			root.innerHTML = window.location.pathname;
+		}
+		window.onpopstate = render;
+		const pushState= globalHistory.pushState;
+		globalHistory.pushState = (state,title,url)=>{
+			pushState.call(globalHistory,state,title,url);
+			render();
+		}
+		function goto(path){
+			globalHistory.pushState({path},'',path);
+		}
+		function forward(){
+			globalHistory.go(1)
+		}
+		function back(path){
+			globalHistory.go(-1)
+		}
+	</script>
+</body>
+
+</html>
